@@ -7,11 +7,9 @@ test('C1 Search by name', async ({ page }) => {
     await searchPage.open();
     await searchPage.searchFor('pliers');
 
-    
     await expect(searchPage.productNames).toHaveCount(4);
 
-    
-    for (let i = 0; i < await searchPage.productNames.count(); i++) {
+    for (let i = 0; i < 4; i++) {
         await expect(searchPage.productNames.nth(i))
             .toContainText(/pliers/i);
     }
