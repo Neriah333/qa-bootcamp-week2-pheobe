@@ -4,7 +4,7 @@ export class SearchPage {
     readonly page: Page;
     readonly searchInput: Locator;
     readonly searchButton: Locator;
-    readonly pliersResult: Locator;
+    readonly productNames: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -14,14 +14,12 @@ export class SearchPage {
         this.searchButton = page.getByRole('button', {
             name: 'Search',
         });
-        this.pliersResult = page.getByText('Pliers', {
-            exact: false,
-        });
+        this.productNames = page.locator('[data-test="product-name"]');
     }
 
     // Actions
     async open() {
-        await this.page.goto('https://practicesoftwaretesting.com/');
+        await this.page.goto('/');
     }
 
     async searchFor(product: string) {

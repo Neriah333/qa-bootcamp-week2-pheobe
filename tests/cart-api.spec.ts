@@ -21,9 +21,6 @@ test('Create a cart and add a product', async ({ request }) => {
         expect(cart).toHaveProperty('id');
         expect(typeof cart.id).toBe('string');
 
-        console.log('Created cart ID:', cartId);
-
-
         // Retrieve available products
         const productsResponse = await request.get(`${API_URL}/products`);
 
@@ -39,7 +36,6 @@ test('Create a cart and add a product', async ({ request }) => {
 
         expect(typeof productId).toBe('string');
 
-
         // Add a product to the cart
         const addProductResponse = await request.post(
             `${API_URL}/carts/${cartId}`,
@@ -51,8 +47,6 @@ test('Create a cart and add a product', async ({ request }) => {
             }
         );
 
-        console.log('Add product status:', addProductResponse.status());
-
         // Verify add-product response
         expect(addProductResponse.status()).toBe(200);
 
@@ -63,7 +57,16 @@ test('Create a cart and add a product', async ({ request }) => {
             'item added or updated'
         );
 
-        console.log('Add product response:', addProductBody);
+        // Retrieve the cart to verify its contents
+        const cartRes = await request.get(`${API_URL}/carts/${cartId}`);
+
+        expect(cartRes.status()).toBe(200);
+
+        const updatedCart = await cartRes.json();
+
+        // Verify the added product and quantity
+        expect(updatedCart.cart_items[0].product_id).toBe(productId);
+        expect(updatedCart.cart_items[0].quantity).toBe(1);
 
     } finally {
 
@@ -72,8 +75,6 @@ test('Create a cart and add a product', async ({ request }) => {
             const deleteCartResponse = await request.delete(
                 `${API_URL}/carts/${cartId}`
             );
-
-            console.log('Cart cleanup status:', deleteCartResponse.status());
 
             expect(deleteCartResponse.status()).toBe(204);
         }
@@ -96,6 +97,4 @@ test('Request a cart that does not exist', async ({ request }) => {
     // Verify the error message
     expect(responseBody).toHaveProperty('message');
     expect(responseBody.message).toBe('Requested item not found');
-
-    console.log('Error response:', responseBody);
 });

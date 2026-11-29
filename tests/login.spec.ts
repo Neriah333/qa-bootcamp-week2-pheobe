@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('Invalid login successful', async ({ page }) => {
+test('Invalid login shows an error message', async ({ page }) => {
     await page.goto('https://practicesoftwaretesting.com/auth/login');
 
     const emailInput = page.getByLabel('Email address *');
