@@ -7,5 +7,5 @@ test('Search for pliers and display matching products', async ({ page }) => {
     await searchPage.open();
     await searchPage.searchFor('pliers');
 
-    await expect(searchPage.pliersResult).toBeVisible();
+    await expect(searchPage.pliersResult).toHaveCount(4);
 });
