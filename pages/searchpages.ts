@@ -14,9 +14,9 @@ export class SearchPage {
         this.searchButton = page.getByRole('button', {
             name: 'Search',
         });
-        this.pliersResult = page.getByText('Pliers', {
-            exact: false,
-        });
+        this.pliersResult = page
+    .locator('[data-test="product-name"]')
+    .filter({ hasText: /pliers/i });
     }
 
     // Actions
